@@ -1,0 +1,27 @@
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*token*
+
+# Local caches
+.DS_Store
+.cache/
+.tmp/
+tmp/
+node_modules/
+.next/
+dist/
+build/
+coverage/
+
+# Agent runtime noise
+orchestration/worker-logs/*.log
+orchestration/worker-logs/*.tmp
+design-lab/generated-assets/tmp/
+
+# Worktrees should live outside this repo
+aitx-worktrees/
+

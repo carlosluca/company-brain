@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Brain Demo Journeys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --surface-2: #101010;
+      --border: #1e1e1e;
+      --text: #ffffff;
+      --secondary: #a1a1aa;
+      --muted: #71717a;
+      --accent: #06efac;
+      --blue: #67b7ff;
+      --amber: #f4b84a;
+      --red: #ff6b6b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    main {
+      width: min(1180px, calc(100vw - 40px));
+      margin: 0 auto;
+      padding: 44px 0 72px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 980px;
+      margin: 12px 0 14px;
+      font-size: clamp(38px, 5vw, 66px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--secondary);
+    }
+
+    .lead {
+      max-width: 850px;
+      color: var(--secondary);
+      font-size: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card,
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+    }
+
+    section { margin-top: 18px; }
+
+    .card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .callout {
+      border-color: rgba(6, 239, 172, .35);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .warning {
+      border-color: rgba(255, 107, 107, .4);
+      box-shadow: inset 3px 0 0 var(--red);
+    }
+
+    .tagrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--secondary);
+      background: var(--surface-2);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .metric {
+      color: var(--accent);
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .journey {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .journey:first-of-type { border-top: 0; padding-top: 0; }
+
+    .screen {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--secondary);
+    }
+
+    li + li { margin-top: 6px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--border);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      color: var(--secondary);
+      font-size: 14px;
+    }
+
+    th {
+      color: var(--text);
+      background: var(--surface-2);
+      font-weight: 800;
+    }
+
+    code {
+      color: var(--accent);
+      background: #0f1513;
+      border: 1px solid rgba(6, 239, 172, .16);
+      border-radius: 5px;
+      padding: 1px 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: .92em;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 126px;
+    }
+
+    .step .num {
+      color: var(--amber);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 880px) {
+      main { width: min(100vw - 28px, 1180px); padding-top: 28px; }
+      .grid,
+      .grid.two,
+      .flow { grid-template-columns: 1fr; }
+      .journey { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">AITX Hackathon | Company Brain</div>
+    <h1>Show the moment the company remembers before the agent acts.</h1>
+    <p class="lead">The demo should not be a dashboard. It should be a human about to make a plausible mistake, then Company Brain catches the missing trace and converts it into a safer next action.</p>
+
+    <div class="grid">
+      <div class="card">
+        <strong>Current Phase</strong>
+        <p>Move from abstract Company Brain to judge-visible user journeys and simulation mechanics.</p>
+      </div>
+      <div class="card">
+        <strong>Recommendation</strong>
+        <p>Lead with the wrong agent task journey. It is concrete, human, and proves MidBrain is more than search.</p>
+      </div>
+      <div class="card">
+        <strong>Decision Needed</strong>
+        <p>Approve this as the primary MVP journey before implementation specs start.</p>
+      </div>
+    </div>
+
+    <section class="callout">
+      <h2>Luca Recommendation</h2>
+      <p><strong>Build one clean preflight journey first.</strong> Maya is about to delegate a stale implementation task to an AI worker. Company Brain reconstructs the trace, blocks the wrong task, generates the corrected worker brief, and compiles the lesson for future agents.</p>
+      <div class="tagrow">
+        <span class="tag">Human problem</span>
+        <span class="tag">Trace proof</span>
+        <span class="tag">Agent output</span>
+        <span class="tag">Synthetic first</span>
+        <span class="tag">Real connectors later</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>The Human Problem</h2>
+      <p>Companies do not just lose information. They lose the lived judgment behind their work. The next person or agent only sees a stale ticket, a partial doc, or a single thread, then repeats work the company already learned not to do.</p>
+      <p><strong>Company Brain remembers what was tried, what was rejected, why it changed, who owns it, and what future work should avoid.</strong></p>
+    </section>
+
+    <section>
+      <h2>Primary Journey: The Wrong Agent Task</h2>
+      <div class="grid two">
+        <div class="card">
+          <strong>Persona</strong>
+          <p>Maya, PM/operator at a B2B SaaS company. She wants to delegate implementation work quickly.</p>
+        </div>
+        <div class="card">
+          <strong>Situation</strong>
+          <p>The visible ticket says <code>Implement direct database sync for enterprise imports</code>. It looks reasonable, but it is stale and unsafe.</p>
+        </div>
+      </div>
+
+      <div class="flow">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>Scattered Sources</h3>
+          <p>Slack, meeting notes, Linear, GitHub, and customer notes disagree.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>Build Trace</h3>
+          <p>MidBrain extracts decisions, rejected paths, owners, constraints, and final state.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>Preflight</h3>
+          <p>Maya enters the flawed agent task before it gets assigned.</p>
+        </div>
+        <div class="step">
+          <div class="num">04</div>
+          <h3>Stop</h3>
+          <p>Company Brain flags the task as stale and cites the trace.</p>
+        </div>
+        <div class="step">
+          <div class="num">05</div>
+          <h3>Compile</h3>
+          <p>It generates the safe worker brief and reusable skill.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>User Journey As Screens</h2>
+      <div class="journey">
+        <div class="screen">Screen 1 | Workbench</div>
+        <div>
+          <h3>One focused action surface</h3>
+          <p>Maya sees a clean input: "What are you about to do?" She chooses "Assign agent task" and enters the flawed task. This is not a dashboard. It is a workbench for deciding whether a task is safe to run.</p>
+        </div>
+      </div>
+      <div class="journey">
+        <div class="screen">Screen 2 | Source Deck</div>
+        <div>
+          <h3>The simulated company becomes legible</h3>
+          <p>Five cards show the company context: Slack audit escalation, meeting decision, stale Linear issue, GitHub verification, customer deadline. The judge can see the conflict before the system resolves it.</p>
+        </div>
+      </div>
+      <div class="journey">
+        <div class="screen">Screen 3 | Living Trace</div>
+        <div>
+          <h3>Process memory, not document retrieval</h3>
+          <p>A timeline shows direct DB sync proposed, audit scope raised, global credentials rejected, scoped connector selected, and <code>workspace_scope</code> verified.</p>
+        </div>
+      </div>
+      <div class="journey">
+        <div class="screen">Screen 4 | Preflight Stop</div>
+        <div>
+          <h3>The memorable product moment</h3>
+          <p><strong>Stop. This task is stale and unsafe.</strong> Company Brain explains that direct DB sync was eliminated, global credentials were rejected, and scoped connector ingestion is the current path.</p>
+        </div>
+      </div>
+      <div class="journey">
+        <div class="screen">Screen 5 | Worker Brief</div>
+        <div>
+          <h3>Actionable output</h3>
+          <p>The generated brief includes required context, forbidden actions, acceptance criteria, verification, and the unresolved approval question. It is ready for a Codex worker.</p>
+        </div>
+      </div>
+      <div class="journey">
+        <div class="screen">Screen 6 | Compounded Memory</div>
+        <div>
+          <h3>The company gets smarter</h3>
+          <p>The lesson becomes a reusable operating rule or skill. A second task gets checked against the same trace without Maya re-explaining the company.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="warning">
+      <h2>What We Simulate First</h2>
+      <p>Use synthetic data from a fictional company, Acme AI. This lets us control the story and avoid privacy or OAuth drag.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Fixture</th>
+            <th>What It Proves</th>
+            <th>Consequence In Preflight</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>slack_enterprise_audit_thread.json</code></td>
+            <td>Support raised the audit-scope requirement.</td>
+            <td>Direct/global ingestion becomes unsafe.</td>
+          </tr>
+          <tr>
+            <td><code>email_finley_bank_escalation.eml</code></td>
+            <td>Customer deadline and privacy pressure are visible.</td>
+            <td>The brief carries urgency and business context.</td>
+          </tr>
+          <tr>
+            <td><code>meeting_2026-05-09_ingestion_decision.md</code></td>
+            <td>The team proposed and rejected direct sync.</td>
+            <td>Task is marked stale, not merely incomplete.</td>
+          </tr>
+          <tr>
+            <td><code>linear_ING-217_direct_sync.json</code></td>
+            <td>A real company can preserve old work items that mislead agents.</td>
+            <td>Preflight catches a plausible bad task.</td>
+          </tr>
+          <tr>
+            <td><code>github_pr_482_connector_scope.json</code></td>
+            <td>The final implementation detail was verified.</td>
+            <td>Brief requires <code>workspace_scope</code>.</td>
+          </tr>
+          <tr>
+            <td><code>notion_ingestion_design_note.md</code></td>
+            <td>The original plan is partly stale.</td>
+            <td>Shows why docs alone are not enough.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Derived Memory Surface</h2>
+      <div class="grid">
+        <div class="card">
+          <strong><code>trace_facts.json</code></strong>
+          <p>Typed decisions, constraints, eliminated options, current state, stale artifacts, and verification requirements.</p>
+        </div>
+        <div class="card">
+          <strong><code>trace_edges.json</code></strong>
+          <p>Relationships such as conflicts with, supersedes, caused by, verifies, and owned by.</p>
+        </div>
+        <div class="card">
+          <strong><code>preflight_cases.json</code></strong>
+          <p>Three judge-visible cases: blocked stale task, underspecified task, and safe task with added context.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>From Synthetic To Real</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Stage</th>
+            <th>Build</th>
+            <th>Why</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Local fixtures</td>
+            <td>Import JSON/Markdown files from the repo.</td>
+            <td>Fastest and most reliable for hackathon judging.</td>
+          </tr>
+          <tr>
+            <td>2. Paste/import snippets</td>
+            <td>Let Carlos paste Slack, GitHub, Linear, Notion, or support excerpts.</td>
+            <td>Feels real without OAuth or privacy risk.</td>
+          </tr>
+          <tr>
+            <td>3. Read-only connector prototypes</td>
+            <td>Slack export/API, Gmail or Microsoft Graph, GitHub PRs, Notion pages, Linear issues, Zendesk/Intercom, HubSpot/Salesforce notes.</td>
+            <td>Shows the roadmap from demo to production.</td>
+          </tr>
+          <tr>
+            <td>4. Live Company Brain</td>
+            <td>OAuth, incremental sync, permissions, retention, source provenance.</td>
+            <td>Post-hackathon product path, not MVP dependency.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Secondary Journeys</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>Leo | New Engineer</strong>
+          <p>He tries to reopen a dead path because an old doc looks credible. Company Brain gives him the judgment of the team without needing the team in the room.</p>
+        </div>
+        <div class="card">
+          <strong>Priya | Support Lead</strong>
+          <p>She handles a high-value exception using prior decisions, owners, contract tier, churn risk, and escalation path.</p>
+        </div>
+        <div class="card">
+          <strong>Ana | Founder</strong>
+          <p>She sees the tradeoffs behind enterprise onboarding versus self-serve growth, including what each choice would invalidate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Demo Proof</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="metric">3/3</div>
+          <p>Seeded tasks checked: bad, underspecified, safe.</p>
+        </div>
+        <div class="card">
+          <div class="metric">5+</div>
+          <p>Trace facts recovered: rejected path, owner, constraint, final state, verification.</p>
+        </div>
+        <div class="card">
+          <div class="metric">&lt;5 min</div>
+          <p>Core journey from scattered context to safe worker brief.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="callout">
+      <h2>Decision For Carlos</h2>
+      <p>Use the wrong agent task as the main hackathon demo. Keep support, new-hire, and founder journeys as expansion stories. Do not start implementation until the spec and first atomic tasks are written.</p>
+    </section>
+  </main>
+</body>
+</html>

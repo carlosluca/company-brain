@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sponsor And Stakeholder Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --surface-2: #101010;
+      --border: #1e1e1e;
+      --text: #ffffff;
+      --secondary: #a1a1aa;
+      --muted: #71717a;
+      --accent: #06efac;
+      --accent-dim: rgba(6, 239, 172, 0.12);
+      --accent-border: rgba(6, 239, 172, 0.3);
+      --warning: #f5c451;
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 56px 0 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 28px;
+    }
+
+    .hero-panel,
+    .panel,
+    .sponsor,
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .hero-panel {
+      padding: 34px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 0.98;
+      letter-spacing: 0;
+      max-width: 760px;
+    }
+
+    .dek {
+      color: var(--secondary);
+      font-size: 17px;
+      max-width: 760px;
+      margin: 22px 0 0;
+    }
+
+    .source-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .status {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .source-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--secondary);
+      font-size: 14px;
+    }
+
+    section {
+      margin-top: 24px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 38px 0 14px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0;
+    }
+
+    .section-note {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 520px;
+      text-align: right;
+    }
+
+    .panel {
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .decision {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 166px;
+    }
+
+    .decision strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .decision span {
+      color: var(--secondary);
+      font-size: 13px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      color: var(--text);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--surface-2);
+    }
+
+    td {
+      color: var(--secondary);
+    }
+
+    td:first-child {
+      color: var(--text);
+      font-weight: 700;
+      min-width: 150px;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .sponsor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .sponsor {
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .sponsor h3 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 9px;
+      color: var(--secondary);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .tag.accent {
+      color: var(--accent);
+      background: var(--accent-dim);
+      border-color: var(--accent-border);
+    }
+
+    .tag.warn {
+      color: var(--warning);
+      border-color: rgba(245, 196, 81, 0.35);
+      background: rgba(245, 196, 81, 0.08);
+    }
+
+    .copy-block {
+      display: grid;
+      gap: 10px;
+    }
+
+    .label {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .copy-block p,
+    .copy-block ul {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 14px;
+    }
+
+    .copy-block ul {
+      padding-left: 18px;
+    }
+
+    .priority {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .priority:last-child {
+      border-bottom: 0;
+    }
+
+    .rank {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .priority strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .priority span {
+      color: var(--secondary);
+      font-size: 14px;
+    }
+
+    .callout {
+      padding: 24px;
+      border-color: var(--accent-border);
+      background: linear-gradient(180deg, rgba(6, 239, 172, 0.08), rgba(20, 20, 20, 1) 52%);
+    }
+
+    .callout p {
+      color: var(--secondary);
+      margin: 10px 0 0;
+      max-width: 900px;
+    }
+
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      counter-reset: rule;
+    }
+
+    .rule {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      color: var(--secondary);
+      font-size: 13px;
+      min-height: 132px;
+    }
+
+    .rule:before {
+      counter-increment: rule;
+      content: counter(rule);
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .sponsor-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .decision-grid,
+      .rules {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section-title {
+        display: block;
+      }
+
+      .section-note {
+        text-align: left;
+        margin-top: 8px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      main {
+        width: min(100% - 24px, 1180px);
+        padding-top: 28px;
+      }
+
+      .hero-panel,
+      .source-card,
+      .panel,
+      .sponsor,
+      .callout {
+        padding: 18px;
+      }
+
+      .decision-grid,
+      .rules {
+        grid-template-columns: 1fr;
+      }
+
+      .priority {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        min-width: 760px;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div class="hero-panel">
+        <div class="eyebrow">AITX Codex Hackathon</div>
+        <h1>Sponsor And Stakeholder Map</h1>
+        <p class="dek">A decision document for concept selection. It separates verified facts from strategic inference, then names which sponsor hooks are worth building into the live demo.</p>
+      </div>
+      <aside class="source-card">
+        <div>
+          <div class="status"><span class="dot"></span> Found with source limitations</div>
+        </div>
+        <ul>
+          <li>Hard facts come from recovered hackathon materials.</li>
+          <li>Inference is labeled as strategic interpretation.</li>
+          <li>Unverified sponsor details stay marked as source gaps.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section>
+      <div class="section-title">
+        <h2>Executive Read</h2>
+        <div class="section-note">Use one deep sponsor hook, not many shallow mentions.</div>
+      </div>
+      <div class="panel">
+        <div class="decision-grid">
+          <div class="decision">
+            <strong>Autonomous agent system</strong>
+            <span>Codex/OpenAI, Miro, Apify, and Featherless fit when orchestration and tool use are the core loop.</span>
+          </div>
+          <div class="decision">
+            <strong>Photo-to-video product</strong>
+            <span>AutoHDR has the largest explicit bounty pool. Photo-to-video must be central, not decorative.</span>
+          </div>
+          <div class="decision">
+            <strong>Texas civic data tool</strong>
+            <span>Brainforge / Vicinity Texas Open Data is strongest when a real Texas user gets an actionable answer.</span>
+          </div>
+          <div class="decision">
+            <strong>Invention workflow</strong>
+            <span>DeepInvent is useful when patent, invention, prior-art, or R&amp;D work is the actual product.</span>
+          </div>
+          <div class="decision">
+            <strong>Startup execution OS</strong>
+            <span>Miro is verified. Atlassian for Startups remains a source gap until official details are recovered.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Verified Sponsor Facts</h2>
+        <div class="section-note">Use this table to avoid overclaiming in pitches, README, and Loom narration.</div>
+      </div>
+      <div class="panel table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sponsor / Stakeholder</th>
+              <th>Hard Facts From Sources</th>
+              <th>Not Verified</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Codex / OpenAI</td><td>Event is framed around building with OpenAI's Codex. Hackers receive $50 of OpenAI API credits. Agents Track exists.</td><td>Exact Codex judging preference or special prize.</td></tr>
+            <tr><td>Antler</td><td>Venue is Antler VC, Austin TX.</td><td>Judging role, prize role, or tool requirements.</td></tr>
+            <tr><td>Miro</td><td>Advanced Miro licenses, early access to Miro MCP, and $500 cash prize.</td><td>Exact bounty rubric or required usage depth.</td></tr>
+            <tr><td>AutoHDR</td><td>Official Photo-to-Video track. Bounty prizes: $5,000, $2,500, $500.</td><td>API constraints, exact judging rubric, bounty stacking.</td></tr>
+            <tr><td>Atlassian for Startups</td><td>Named in the assigned task.</td><td>No recovered event source confirms role, resource, or prize.</td></tr>
+            <tr><td>Brainforge</td><td>Official Brainforge / Vicinity Texas Open Data Track.</td><td>Specific tool access or bonus prize details.</td></tr>
+            <tr><td>DeepInvent</td><td>Free patent platform access, free licenses, and $500 cash.</td><td>Exact platform capabilities or bounty rubric.</td></tr>
+            <tr><td>Featherless</td><td>Unlimited free inference for open-source models.</td><td>Model list, limits, latency, and scoring effect.</td></tr>
+            <tr><td>Apify</td><td>$50 in free Apify platform usage.</td><td>Specific actors, scraping rules, and rate limits.</td></tr>
+            <tr><td>Vicinity / Texas Open Data</td><td>Included in the official Texas Open Data track.</td><td>Exact Vicinity role, datasets, and data licensing constraints.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Sponsor Hooks</h2>
+        <div class="section-note">Each card states how the sponsor can improve the product and the demo.</div>
+      </div>
+      <div class="sponsor-grid">
+        <article class="sponsor">
+          <div>
+            <h3>Codex / OpenAI</h3>
+            <div class="meta-row"><span class="tag accent">High value</span><span class="tag">Hard fact</span></div>
+          </div>
+          <div class="copy-block"><div class="label">Concept hook</div><p>Build a visible autonomous-agent workflow: plan, execute, verify, and produce artifacts.</p></div>
+          <div class="copy-block"><div class="label">Demo hook</div><p>Show user goal to agent plan to tool calls to checked output. Make the one-founder-plus-agent-army narrative tangible.</p></div>
+          <div class="copy-block"><div class="label">Integration call</div><p>Use when agent behavior is central. Avoid a thin single-prompt wrapper.</p></div>
+        </article>
+
+        <article class="sponsor">
+          <div>
+            <h3>Antler</h3>
+            <div class="meta-row"><span class="tag">Audience context</span><span class="tag">Hard fact</span></div>
+          </div>
+          <div class="copy-block"><div class="label">Concept hook</div><p>Investor-legible clarity: clear user, acute pain, believable value, and a live product.</p></div>
+          <div class="copy-block"><div class="label">Demo hook</div><p>Lead with problem, user, core loop, why now, and why this team.</p></div>
+          <div class="copy-block"><div class="label">Integration call</div><p>No integration unless a verified Antler tool or program requirement appears.</p></div>
+        </article>
+
+        <article class="sponsor">
+          <div>
+            <h3>Miro</h3>
+            <div class="meta-row"><span class="tag accent">Worth if core</span><span class="tag">Hard fact</span></div>
+          </div>
+          <div class="copy-block"><div class="label">Concept hook</div><p>Agents that turn messy boards into plans, specs, diagrams, decisions, or task maps.</p></div>
+          <div class="copy-block"><div class="label">Demo hook</div><p>Show a board before and after agent action, with the generated artifact as the payoff.</p></div>
+          <div class="copy-block"><div class="label">Integration call</div><p>Use if Miro is part of the working loop. Skip static screenshots or manual planning boards.</p></div>
+        </article>
+
+        <article class="sponsor">
+          <div>
+            <h3>AutoHDR</h3>
+            <div class="meta-row"><span class="tag accent">Largest bounty</span><span class="tag">Hard fact</span></div>
+          </div>
+          <div class="copy-block"><div class="label">Concept hook</div><p>Static image to useful video asset for real estate, local business, tourism, insurance, civic communication, or product marketing.</p></div>
+          <div class="copy-block"><div class="label">Demo hook</div><p>Source image to controls to generated video to concrete use case.</p></div>
+          <div class="copy-block"><div class="label">Integration call</div><p>High value for AutoHDR-track candidates. Distraction elsewhere unless video is necessary.</p></div>
+        </article>
+
+        <article class="sponsor">
+          <div>
+            <h3>Atlassian For Startups</h3>
+            <div class="meta-row"><span class="tag warn">Source gap</span></div>
+          </div>
+          <div class="copy-block"><div class="label">Concept hook</div><p>If verified later: startup execution workflows, issue generation, sprint planning, incident review, or knowledge-base creation.</p></div>
+          <div class="copy-block"><div class="label">Demo hook</div><p>Goal becomes backlog, implementation tasks, and decision log.</p></div>
+          <div class="copy-block"><div class="label">Integration call</div><p>Do not spend build time until sponsor relevance is verified or Carlos chooses this lane.</p></div>
+        </article>
+
+        <article class="sponsor">
+          <div>
+            <h3>Brainforge / Vicinity</h3>
+            <div class="meta-row"><span class="tag accent">Track fit</span><span class="tag">Hard fact</span></div>
+          </div>
+          <div class="copy-block"><div class="label">Concept hook</div><p>Turn Texas public data into decisions for residents, founders, journalists, local governments, nonprofits, or small businesses.</p></div>
+          <div class="copy-block"><div class="label">Demo hook</div><p>Ask a practical Texas question, show provenance, and produce an actionable answer.</p></div>
+          <div class="copy-block"><div class="label">Integration call</div><p>High value for civic/public-data candidates. Avoid if the concept is not Texas-specific.</p></div>
+        </article>
+
+        <article class="sponsor">
+          <div>
+            <h3>DeepInvent</h3>
+            <div class="meta-row"><span class="tag accent">Bounty path</span><span class="tag">Hard fact</span></div>
+          </div>
+          <div class="copy-block"><div class="label">Concept hook</div><p>Invention discovery, patentability triage, prior-art exploration, claims brainstorming, or R&amp;D workflow acceleration.</p></div>
+          <div class="copy-block"><div class="label">Demo hook</div><p>Rough idea to invention brief to IP differentiation map to go/no-go decision.</p></div>
+          <div class="copy-block"><div class="label">Integration call</div><p>Worth it for invention/IP concepts. Skip for civic data, video, or generic agents.</p></div>
+        </article>
+
+        <article class="sponsor">
+          <div>
+            <h3>Featherless</h3>
+            <div class="meta-row"><span class="tag">Cost lever</span><span class="tag">Hard fact</span></div>
+          </div>
+          <div class="copy-block"><div class="label">Concept hook</div><p>Many low-cost open-source model calls for extraction, ranking, classification, or critique.</p></div>
+          <div class="copy-block"><div class="label">Demo hook</div><p>Show batch processing, routing labels, throughput, or cost avoided.</p></div>
+          <div class="copy-block"><div class="label">Integration call</div><p>Use for high-volume background inference. Avoid if it adds latency or debug risk.</p></div>
+        </article>
+
+        <article class="sponsor">
+          <div>
+            <h3>Apify</h3>
+            <div class="meta-row"><span class="tag">Data lever</span><span class="tag">Hard fact</span></div>
+          </div>
+          <div class="copy-block"><div class="label">Concept hook</div><p>Data acquisition when fresh public web information is necessary and permitted.</p></div>
+          <div class="copy-block"><div class="label">Demo hook</div><p>Show collection, provenance, extraction status, and downstream decision output.</p></div>
+          <div class="copy-block"><div class="label">Integration call</div><p>Use when data collection is a core bottleneck. Skip when static data proves the concept with less risk.</p></div>
+        </article>
+
+        <article class="sponsor">
+          <div>
+            <h3>Vicinity / Texas Open Data</h3>
+            <div class="meta-row"><span class="tag accent">Track fit</span><span class="tag">Hard fact</span></div>
+          </div>
+          <div class="copy-block"><div class="label">Concept hook</div><p>Make public data useful for a concrete Texas locality, persona, or decision.</p></div>
+          <div class="copy-block"><div class="label">Demo hook</div><p>Use one user question as the spine, then show source provenance and a trustworthy answer.</p></div>
+          <div class="copy-block"><div class="label">Integration call</div><p>High value for Texas Open Data track. Do not force into non-civic concepts.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Integration Priority</h2>
+        <div class="section-note">A practical build-order view for concept selection.</div>
+      </div>
+      <div class="panel">
+        <div class="priority"><div class="rank">Priority 1</div><div><strong>Codex/OpenAI, AutoHDR, Brainforge / Vicinity Texas Open Data</strong><span>Use when they define the selected track and core loop.</span></div></div>
+        <div class="priority"><div class="rank">Priority 2</div><div><strong>Miro, DeepInvent, Apify, Featherless</strong><span>Use when the sponsor tool improves the product output and appears naturally in the Loom.</span></div></div>
+        <div class="priority"><div class="rank">Priority 3</div><div><strong>Atlassian for Startups</strong><span>Hold until sponsor status or resource details are verified.</span></div></div>
+        <div class="priority"><div class="rank">Context</div><div><strong>Antler</strong><span>Frame value and founder clarity for the room; do not treat the venue as an integration target.</span></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Stakeholder Incentives</h2>
+        <div class="section-note">The product must satisfy judges and users, not just sponsors.</div>
+      </div>
+      <div class="panel table-wrap">
+        <table>
+          <thead>
+            <tr><th>Stakeholder</th><th>Likely Reward</th><th>Evidence Level</th><th>Concept Implication</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Judges</td><td>Working complex system, ecosystem utility, value, innovation.</td><td>Hard fact</td><td>Show all four criteria in the live demo.</td></tr>
+            <tr><td>Sponsor reps</td><td>Meaningful usage of their tool or resource.</td><td>Inference</td><td>Build one or two deep hooks.</td></tr>
+            <tr><td>Public voters</td><td>Clear memorable before/after.</td><td>Hard fact for public voting; preference is inference</td><td>Optimize fast comprehension.</td></tr>
+            <tr><td>Carlos / Luca</td><td>Proof that one founder plus agents can outperform larger teams.</td><td>Hard fact from repo prime directive</td><td>Make orchestration visible in product and process.</td></tr>
+            <tr><td>End users</td><td>Real-world utility and impact.</td><td>Hard fact</td><td>Avoid judge-only demos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Selection Rules</h2>
+        <div class="section-note">Apply before concept scoring.</div>
+      </div>
+      <div class="rules">
+        <div class="rule">Pick one primary sponsor or track hook and at most two secondary ecosystem hooks.</div>
+        <div class="rule">Reject integrations that cannot appear naturally in a 2-5 minute Loom core loop.</div>
+        <div class="rule">Prefer sponsor tools that improve the product output, not only the README.</div>
+        <div class="rule">Treat unverified sponsor names as open questions until a source confirms them.</div>
+        <div class="rule">Write the demo sentence first: judge sees X become Y because of Z sponsor or tool.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="callout">
+        <div class="eyebrow">Recommended Next Step</div>
+        <h2>Score concepts by sponsor leverage quality.</h2>
+        <p>A high score should require a sponsor or tool to improve the core loop, appear in the Loom, and reduce rather than increase demo risk.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

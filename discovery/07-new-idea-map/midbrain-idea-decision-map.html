@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MidBrain Idea Decision Map</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: local("Inter");
+      font-weight: 400 900;
+    }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #1e1e1e;
+      --text: #ffffff;
+      --muted: #a1a1aa;
+      --accent: #06efac;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      letter-spacing: 0;
+    }
+
+    main {
+      width: min(1200px, calc(100vw - 40px));
+      margin: 0 auto;
+      padding: 44px 0 88px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 1000px;
+      font-size: clamp(52px, 7vw, 96px);
+      line-height: .93;
+      font-weight: 900;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1;
+      font-weight: 850;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      line-height: 1.15;
+      font-weight: 850;
+    }
+
+    p,
+    li {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow:before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .lead {
+      max-width: 960px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: clamp(22px, 2.4vw, 31px);
+      line-height: 1.28;
+      font-weight: 600;
+    }
+
+    .section {
+      margin-top: 64px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .span-3 { grid-column: span 3; }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-12 { grid-column: span 12; }
+
+    .card,
+    .row,
+    .callout,
+    .score {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .callout {
+      border-color: var(--accent);
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+      align-content: center;
+      min-height: 280px;
+    }
+
+    .callout strong {
+      display: block;
+      color: var(--text);
+      font-size: clamp(35px, 4.6vw, 62px);
+      line-height: 1.02;
+      font-weight: 900;
+    }
+
+    .tag {
+      display: inline-flex;
+      width: fit-content;
+      min-height: 30px;
+      align-items: center;
+      padding: 0 12px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .rows {
+      display: grid;
+      gap: 10px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 80px 1.1fr 1.8fr 120px;
+      gap: 16px;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .rank {
+      color: var(--accent);
+      font-size: 24px;
+      line-height: 1;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .row b {
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .row span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .status {
+      color: var(--accent);
+      font-weight: 850;
+      text-align: right;
+    }
+
+    .score {
+      min-height: 350px;
+      padding: 22px;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 16px;
+    }
+
+    .score-num {
+      color: var(--accent);
+      font-size: 46px;
+      line-height: 1;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .step {
+      min-height: 150px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      padding: 16px;
+      display: grid;
+      align-content: space-between;
+    }
+
+    .step strong {
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .step.active {
+      border-color: var(--accent);
+    }
+
+    .decision {
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      main {
+        width: min(100vw - 28px, 1200px);
+      }
+
+      .grid,
+      .row,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .span-3,
+      .span-4,
+      .span-5,
+      .span-6,
+      .span-7,
+      .span-12 {
+        grid-column: span 1;
+      }
+
+      .status {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">MidBrain Idea Decision Map</div>
+      <h1>Stop solutioning. Pick the painful loop.</h1>
+      <p class="lead">Project One is dead. The new pool is MidBrain-native. The standard is simple: who has a painful workflow, what improves measurably, and can the demo prove it in under five minutes?</p>
+    </header>
+
+    <section class="section grid">
+      <div class="span-5 callout">
+        <span class="tag">Luca recommendation</span>
+        <strong>Company Context OS wins the next pass.</strong>
+        <p>Narrow it to trace-aware preflight plus spec generation for AI-agent teams. Not search. Not chatbot. Not decorative Miro map.</p>
+      </div>
+      <div class="span-7 card">
+        <h2>Problem in one line</h2>
+        <p>AI agents do wrong work because company context lives in scattered traces, corrected assumptions, dead paths, and tacit decisions that never make it into the prompt.</p>
+        <div style="height: 22px;"></div>
+        <h3>Measurable fix</h3>
+        <p>Before an agent starts work, it checks the context trace, flags stale or unsafe assumptions, and generates a worker-ready spec with evidence, constraints, acceptance criteria, forbidden actions, and verification.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Pruned Mix</h2>
+      <div class="grid">
+        <div class="span-6 card">
+          <h3>Removed</h3>
+          <ul>
+            <li>DeepInvent</li>
+            <li>Featherless</li>
+            <li>Apify</li>
+            <li>Brainforge / Vicinity</li>
+          </ul>
+        </div>
+        <div class="span-6 card">
+          <h3>Still in-bounds</h3>
+          <ul>
+            <li>MidBrain as the core memory/learning layer.</li>
+            <li>Miro as optional interface or collaboration surface.</li>
+            <li>Agents Track unless another track clearly wins.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section rows">
+      <h2>Idea Ranking</h2>
+      <div class="row"><div class="rank">01</div><b>Company Context OS</b><span>Trace-aware preflight and spec generation for AI-agent teams.</span><span class="status">Keep</span></div>
+      <div class="row"><div class="rank">02</div><b>Ambient Memory Command Bar</b><span>Memory-to-action surface that detects context, recalls MidBrain, and injects into tools.</span><span class="status">Fallback</span></div>
+      <div class="row"><div class="rank">03</div><b>CoBe / Kobe</b><span>Memory changes future behavior after costly experience. Strong thesis, too researchy.</span><span class="status">Hold</span></div>
+      <div class="row"><div class="rank">04</div><b>AI Walking Agent</b><span>Embodied memory game master for a virtual Australia walk. Strong personal media arc.</span><span class="status">Side channel</span></div>
+    </section>
+
+    <section class="section grid">
+      <div class="span-3 score">
+        <div><span class="tag">01</span></div>
+        <h3>Company Context OS</h3>
+        <div class="score-num">8.6</div>
+        <p>Strongest YC alignment and clearest MidBrain context-trace demo. Kill if it becomes company search.</p>
+      </div>
+      <div class="span-3 score">
+        <div><span class="tag">02</span></div>
+        <h3>Ambient Command Bar</h3>
+        <div class="score-num">7.7</div>
+        <p>Useful and demoable. Crowded unless scoped as memory-to-action, not Raycast with memory.</p>
+      </div>
+      <div class="span-3 score">
+        <div><span class="tag">03</span></div>
+        <h3>CoBe / Kobe</h3>
+        <div class="score-num">6.7</div>
+        <p>Good MidBrain thesis artifact. Main risk is sounding like a research paper or toy.</p>
+      </div>
+      <div class="span-3 score">
+        <div><span class="tag">04</span></div>
+        <h3>AI Walking Agent</h3>
+        <div class="score-num">6.4</div>
+        <p>Memorable and personal. Better as long-term content/product story than default hackathon bet.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Winning Demo Loop</h2>
+      <div class="flow" role="img" aria-label="Company Context OS demo flow">
+        <div class="step active"><strong>1. Scattered context</strong><span>Slack, GitHub, Notion, meeting notes, support thread.</span></div>
+        <div class="step"><strong>2. MidBrain trace</strong><span>Decision chain, eliminated option, correction, current state.</span></div>
+        <div class="step"><strong>3. Bad task</strong><span>User proposes an agent task that sounds plausible but is stale.</span></div>
+        <div class="step active"><strong>4. Preflight</strong><span>System flags why the task is unsafe from trace evidence.</span></div>
+        <div class="step"><strong>5. Spec generation</strong><span>Creates worker-ready brief with constraints and checks.</span></div>
+        <div class="step active"><strong>6. Optional Miro map</strong><span>Visualizes trace, open loops, and executable spec.</span></div>
+      </div>
+    </section>
+
+    <section class="section decision">
+      <span class="tag">Decision needed</span>
+      <h2>Pick the flagship or keep pruning.</h2>
+      <p>My default: proceed to concept/spec for Company Context OS, with Ambient Memory Command Bar as the interaction layer if we want a more delightful surface. CoBe becomes a supporting proof of learning. Walking agent stays as a separate personal media product, not the hackathon core.</p>
+    </section>
+  </main>
+</body>
+</html>
+

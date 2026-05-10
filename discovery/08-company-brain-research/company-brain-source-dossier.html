@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Brain Source Dossier</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: local("Inter");
+      font-weight: 400 900;
+    }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #1e1e1e;
+      --text: #ffffff;
+      --muted: #a1a1aa;
+      --accent: #06efac;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      letter-spacing: 0;
+    }
+
+    main {
+      width: min(1200px, calc(100vw - 40px));
+      margin: 0 auto;
+      padding: 44px 0 88px;
+    }
+
+    h1, h2, h3, p { margin: 0; letter-spacing: 0; }
+
+    h1 {
+      max-width: 1030px;
+      font-size: clamp(50px, 7vw, 94px);
+      line-height: .93;
+      font-weight: 900;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1;
+      font-weight: 850;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      line-height: 1.15;
+      font-weight: 850;
+    }
+
+    p, li {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow:before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .lead {
+      max-width: 950px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: clamp(22px, 2.4vw, 31px);
+      line-height: 1.28;
+      font-weight: 600;
+    }
+
+    .section { margin-top: 64px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-12 { grid-column: span 12; }
+
+    .card, .callout, .source-row, .trace-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .card { padding: 24px; }
+
+    .callout {
+      border-color: var(--accent);
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+      align-content: center;
+      min-height: 300px;
+    }
+
+    .callout strong {
+      display: block;
+      color: var(--text);
+      font-size: clamp(34px, 4.5vw, 62px);
+      line-height: 1.02;
+      font-weight: 900;
+    }
+
+    .tag {
+      display: inline-flex;
+      width: fit-content;
+      min-height: 30px;
+      align-items: center;
+      padding: 0 12px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .sources {
+      display: grid;
+      gap: 10px;
+    }
+
+    .source-row {
+      display: grid;
+      grid-template-columns: 230px 1fr 210px;
+      gap: 16px;
+      align-items: center;
+      padding: 15px;
+    }
+
+    .source-row b {
+      font-size: 16px;
+      line-height: 1.2;
+    }
+
+    .source-row span {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .source-row .signal {
+      color: var(--accent);
+      font-weight: 850;
+    }
+
+    .trace {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .trace-step {
+      min-height: 170px;
+      padding: 16px;
+      display: grid;
+      align-content: space-between;
+    }
+
+    .trace-step strong {
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .trace-step span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .trace-step.active {
+      border-color: var(--accent);
+    }
+
+    .statement {
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      main { width: min(100vw - 28px, 1200px); }
+      .grid, .source-row, .trace { grid-template-columns: 1fr; }
+      .span-4, .span-5, .span-6, .span-7, .span-12 { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Company Brain Research</div>
+      <h1>Not context OS. Company Brain.</h1>
+      <p class="lead">The vision is operational memory infrastructure for AI-native companies. A company brain is the living operating memory of a company: it turns scattered artifacts into an executable map of how the company works, so AI agents can act safely and the organization becomes a closed loop.</p>
+    </header>
+
+    <section class="section grid">
+      <div class="span-5 callout">
+        <span class="tag">Working problem</span>
+        <strong>Companies operate as open loops.</strong>
+        <p>Decisions are made, work happens, lessons are learned, but the learning does not reliably change the next action.</p>
+      </div>
+      <div class="span-7 card">
+        <h2>Forward vision</h2>
+        <p>A Company Brain closes that loop by turning company artifacts into living memory, executable skills, and agent-ready operating instructions.</p>
+        <div style="height: 22px;"></div>
+        <h3>Hackathon wedge</h3>
+        <p><strong style="color: var(--text);">Company Brain Preflight:</strong> show one company process where MidBrain reconstructs the context trace, blocks a plausible but wrong agent task, and produces the executable skill/spec that an AI agent should use next.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Sources to review</h2>
+      <div class="sources">
+        <div class="source-row"><b>YC: Company Brain</b><span>Domain knowledge is the blocker; companies need a living map and executable skills file for AI.</span><span class="signal">primary thesis</span></div>
+        <div class="source-row"><b>YC: AI OS for Companies</b><span>Make the company legible to an intelligence layer; close the loop from artifacts to adjustment.</span><span class="signal">primary thesis</span></div>
+        <div class="source-row"><b>Glean</b><span>Work AI platform: search, assistant, agents, enterprise graph, connectors, agent governance.</span><span class="signal">crowds search/agents</span></div>
+        <div class="source-row"><b>Atlassian Rovo</b><span>Search, chat, agents, Teamwork Graph, Jira/Confluence actions, third-party connectors.</span><span class="signal">crowds graph/team AI</span></div>
+        <div class="source-row"><b>Sagy</b><span>Very close: company brain for AI agents, executable workflows/skills, engineering teams.</span><span class="signal">closest threat</span></div>
+        <div class="source-row"><b>Sana / Dust / Hebbia</b><span>Company knowledge assistants, agents, multi-step reasoning, enterprise knowledge work.</span><span class="signal">crowds generic assistant</span></div>
+      </div>
+    </section>
+
+    <section class="section grid">
+      <div class="span-6 card">
+        <h2>Lane synthesis</h2>
+        <ul>
+          <li><strong style="color: var(--text);">YC vision:</strong> operational memory infrastructure, not knowledge-base UI.</li>
+          <li><strong style="color: var(--text);">Competitive read:</strong> broad Company Brain is crowded; Sagy is the direct collision.</li>
+          <li><strong style="color: var(--text);">MVP wedge:</strong> Company Brain Preflight catches wrong agent work before execution.</li>
+          <li><strong style="color: var(--text);">MidBrain wedge:</strong> memory changes behavior through context traces and executable skills.</li>
+        </ul>
+      </div>
+      <div class="span-6 callout">
+        <span class="tag">Recommended hierarchy</span>
+        <strong>MidBrain Company OS.</strong>
+        <p>Category: operational memory infrastructure. Wedge: Company Brain Preflight. Mechanism: context trace to preflight to executable skill/spec.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>MidBrain opening: context traces</h2>
+      <div class="trace" role="img" aria-label="Notion MCP context trace example">
+        <div class="trace-step"><strong>1. Option killed</strong><span>Remote OAuth eliminated because token expiry made it unreliable.</span></div>
+        <div class="trace-step"><strong>2. False assumption</strong><span>Docker initially rejected because CPU usage was misread.</span></div>
+        <div class="trace-step active"><strong>3. Correction</strong><span>CPU reading corrected; Docker became the better path.</span></div>
+        <div class="trace-step"><strong>4. Real bug</strong><span>Config used `env` instead of `environment`.</span></div>
+        <div class="trace-step active"><strong>5. Working state</strong><span>Docker plus correct environment key becomes the executable memory.</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Demo wedge</h2>
+      <div class="trace" role="img" aria-label="Company Brain Preflight demo flow">
+        <div class="trace-step"><strong>1. Scattered sources</strong><span>Slack, Linear, GitHub, meeting notes, customer/support note.</span></div>
+        <div class="trace-step"><strong>2. Trace built</strong><span>Decisions, owners, constraints, eliminated options, corrections, current state.</span></div>
+        <div class="trace-step active"><strong>3. Wrong task</strong><span>A plausible agent task is stale, unsafe, or under-specified.</span></div>
+        <div class="trace-step"><strong>4. Preflight</strong><span>MidBrain blocks or rewrites it with trace evidence.</span></div>
+        <div class="trace-step active"><strong>5. Executable spec</strong><span>Corrected worker brief or skill with acceptance criteria and verification.</span></div>
+      </div>
+    </section>
+
+    <section class="section grid">
+      <div class="span-4 card">
+        <h3>What it is not</h3>
+        <ul>
+          <li>Not company search.</li>
+          <li>Not chat over docs.</li>
+          <li>Not a dashboard.</li>
+          <li>Not a decorative Miro board.</li>
+        </ul>
+      </div>
+      <div class="span-4 card">
+        <h3>What it must be</h3>
+        <ul>
+          <li>Living operating memory.</li>
+          <li>Context graph with traces.</li>
+          <li>Executable skills file.</li>
+          <li>Closed loop from work to better work.</li>
+        </ul>
+      </div>
+      <div class="span-4 card">
+        <h3>What to prove</h3>
+        <ul>
+          <li>Recovered decision process.</li>
+          <li>Updated company map.</li>
+          <li>Agent-ready skill/spec.</li>
+          <li>Wrong path avoided next time.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section statement">
+      <span class="tag">Recommended problem statement</span>
+      <h2>Companies operate as open loops.</h2>
+      <p>Decisions are made, work happens, lessons are learned, but the learning does not reliably change the next action. A Company Brain closes the loop by turning company artifacts into living memory, executable skills, and agent-ready operating instructions.</p>
+    </section>
+  </main>
+</body>
+</html>

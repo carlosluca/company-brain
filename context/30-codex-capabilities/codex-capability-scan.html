@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex Capability Scan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --surface-2: #101010;
+      --border: #1e1e1e;
+      --text: #ffffff;
+      --secondary: #a1a1aa;
+      --muted: #71717a;
+      --accent: #06efac;
+      --accent-soft: rgba(6, 239, 172, 0.12);
+      --warning: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+    }
+
+    .hero {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 32px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      margin: 0 0 18px;
+      max-width: 900px;
+    }
+
+    .lede {
+      color: var(--secondary);
+      font-size: 18px;
+      max-width: 880px;
+      margin: 0;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--secondary);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    section {
+      margin-top: 34px;
+    }
+
+    h2 {
+      font-size: 22px;
+      line-height: 1.2;
+      margin: 0 0 14px;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 15px;
+      margin: 0 0 8px;
+      letter-spacing: 0;
+    }
+
+    p {
+      color: var(--secondary);
+      margin: 0 0 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .card strong {
+      color: var(--text);
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid rgba(6, 239, 172, 0.34);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .callout p {
+      color: var(--text);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    ul,
+    ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--secondary);
+    }
+
+    li {
+      margin: 8px 0;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow-x: auto;
+      background: var(--surface-2);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--border);
+      padding: 13px 14px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      color: var(--text);
+      background: var(--surface);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    td {
+      color: var(--secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .tag {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .warning {
+      color: var(--warning);
+      font-weight: 700;
+    }
+
+    .source-list {
+      columns: 2;
+      column-gap: 28px;
+      font-size: 14px;
+    }
+
+    code {
+      color: var(--text);
+      background: #0f0f0f;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+    }
+
+    @media (max-width: 860px) {
+      .page {
+        padding: 32px 16px 56px;
+      }
+
+      .grid.two,
+      .grid.three {
+        grid-template-columns: 1fr;
+      }
+
+      .source-list {
+        columns: 1;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">AITX Hackathon Strategy</div>
+      <h1>Codex Capability Scan</h1>
+      <p class="lede">A decision-focused scan of what Codex can credibly demonstrate, how to make agent usage visible, what not to overclaim, and which proof artifacts can be produced quickly for the Agents Track.</p>
+      <div class="meta">
+        <span class="pill">Date: 2026-05-10</span>
+        <span class="pill">Track: Agents</span>
+        <span class="pill">Source rule: official OpenAI claims only</span>
+      </div>
+    </header>
+
+    <section class="callout">
+      <p>Best posture: show supervised, scoped, reviewable agent execution. Codex should be visible in the build story through task briefs, worker logs, transcripts, diffs, checks, screenshots, and a concise operations dashboard.</p>
+    </section>
+
+    <section>
+      <h2>Executive Read</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Credible Story</h3>
+          <p>Codex can be presented as a visible engineering workforce: Carlos sets direction, Luca decomposes work, agents execute scoped tasks, and logs/checks prove the outcome.</p>
+        </div>
+        <div class="card">
+          <h3>Winning Constraint</h3>
+          <p>Do not sell invisible AI usage. Sell a working product plus auditable agent operations that connect directly to technical execution, utility, value, and innovation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Official-Source Capability Facts</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Official-source fact</th>
+              <th>Strategic meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag">Codex core</span></td>
+              <td>OpenAI describes Codex as a coding agent that can read, edit, and run code; Codex cloud can work in the background, including in parallel.</td>
+              <td>Show real engineering work: code changes, tests, debugging, and background execution.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">Code generation</span></td>
+              <td>OpenAI frames writing, reviewing, editing, and answering code questions as primary use cases, with Codex spanning IDE, CLI, web/mobile, and CI/CD SDK workflows.</td>
+              <td>Claim implementation, review, debugging, and CI automation only when backed by repo artifacts.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">Subagents</span></td>
+              <td>Codex can spawn specialized agents in parallel and collect results into one response, especially for parallel exploration and multi-step work.</td>
+              <td>The agent-army narrative is source-backed when agents are explicitly requested and their summaries are captured.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">Codex app</span></td>
+              <td>The app supports parallel threads, built-in worktrees, automations, Git tools, local/worktree/cloud modes, and terminal validation.</td>
+              <td>Show multiple threads and isolated worktrees as the operating backbone.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">Hooks</span></td>
+              <td>Hooks run deterministic scripts during the Codex lifecycle for logging, secret blocking, memory summaries, validation checks, and contextual prompting.</td>
+              <td>Use hooks to create observability and safety receipts.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">MCP</span></td>
+              <td>Codex supports MCP servers in CLI and IDE extension to connect models with tools and context such as docs, browsers, and Figma.</td>
+              <td>Add integrations only where trusted tools improve product value or demo clarity.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">Automation</span></td>
+              <td><code>codex exec</code> runs Codex from scripts and CI; OpenAI also documents a Codex GitHub Action for CI/CD jobs, patches, and PR reviews.</td>
+              <td>Create repeatable review, report, release-note, or verification artifacts.</td>
+            </tr>
+            <tr>
+              <td><span class="tag">Agents SDK</span></td>
+              <td>OpenAI describes agents as apps that plan, call tools, collaborate across specialists, and keep state for multi-step work.</td>
+              <td>Use this framing for product-level agents if the app itself owns orchestration and state.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Hackathon Fit</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Agents Track</h3>
+          <p>The strongest fit is not "Codex built our app." It is "we built a product and operating system where agentic work is central, observable, and useful."</p>
+        </div>
+        <div class="card">
+          <h3>Judging Criteria</h3>
+          <ul>
+            <li><strong>Technical execution:</strong> working app, tests, reviews, runnable demo.</li>
+            <li><strong>Partner ecosystem:</strong> visible Codex/OpenAI usage with purposeful tool integrations.</li>
+            <li><strong>Value:</strong> agent output must reduce coordination cost or create decision value.</li>
+            <li><strong>Innovation:</strong> one founder steering a bounded multi-agent system.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Credible Demonstrations</h2>
+      <div class="grid three">
+        <div class="card">
+          <h3>High Confidence</h3>
+          <ul>
+            <li>Parallel research, review, QA, or scoped implementation.</li>
+            <li>Codebase comprehension and risk summaries.</li>
+            <li>Scoped edits with tests/checks and changed-file reports.</li>
+            <li>UI iteration with screenshots and critique.</li>
+            <li>Hook-based observability and safety checks.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Conditional</h3>
+          <ul>
+            <li>Open-ended internet research by agents.</li>
+            <li>Parallel write-heavy implementation in shared files.</li>
+            <li>Hook coverage for every possible action.</li>
+            <li>Long-horizon autonomy without human review.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Safer Claim</h3>
+          <p>Scoped Codex agents executed independent tasks with human-directed goals, bounded permissions, reviewable outputs, and verification artifacts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Make Codex Usage Visible</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Demo Trail</h3>
+          <ol>
+            <li>Agent command center with status and task ownership.</li>
+            <li>Worker logs for every completed task.</li>
+            <li>Curated transcript snippets or screenshots.</li>
+            <li>Verification artifacts: tests, screenshots, QA reports, evals.</li>
+            <li>Safety artifacts: secret scan, hook policy, limitations.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Do Not Overclaim</h3>
+          <ul>
+            <li>Do not claim fully autonomous work unless proven end to end.</li>
+            <li>Do not imply safe unrestricted browsing.</li>
+            <li>Do not say hooks capture every action.</li>
+            <li>Do not mention private API budget, credential, or quota details in public artifacts.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Demo-Proof Artifacts</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Artifact</th>
+              <th>Why it matters</th>
+              <th>Fast acceptance check</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Agent operations dashboard</td>
+              <td>Makes the agent-army story visible in 10 seconds.</td>
+              <td>Shows tasks, worker logs, checks, and final artifacts with no secrets.</td>
+            </tr>
+            <tr>
+              <td>Worker log index</td>
+              <td>Proves disciplined parallel execution.</td>
+              <td>Every task has owner, scope, sources, outputs, checks, and risks.</td>
+            </tr>
+            <tr>
+              <td>Codex proof reel</td>
+              <td>Gives Loom concrete evidence cuts.</td>
+              <td>4-6 clips/screenshots tied to repo artifacts.</td>
+            </tr>
+            <tr>
+              <td>Automated review command</td>
+              <td>Shows Codex as quality control, not just code generation.</td>
+              <td>A documented command produces a review artifact from a diff.</td>
+            </tr>
+            <tr>
+              <td>Secret hygiene check</td>
+              <td>Signals production discipline.</td>
+              <td>Scan result shows no real API keys and sample env only.</td>
+            </tr>
+            <tr>
+              <td>Screenshot QA pack</td>
+              <td>Helps design and completeness scoring.</td>
+              <td>Desktop/mobile screenshots with pass notes and polish gaps.</td>
+            </tr>
+            <tr>
+              <td>Demo reproduction script</td>
+              <td>Supports public repo requirements.</td>
+              <td>Fresh clone path reaches the working demo quickly.</td>
+            </tr>
+            <tr>
+              <td>Agent contribution map</td>
+              <td>Connects final features to Codex work.</td>
+              <td>Each feature maps to task log, Codex role, human decision, and verification.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Recommended Demo Strategy</h2>
+      <div class="card">
+        <p><strong>Default lane:</strong> Agents Track.</p>
+        <p><strong>Narrative:</strong> Carlos sets the mission, Luca decomposes the work, Codex agents execute in parallel across research/build/QA/design/demo prep, logs make the system inspectable, and the final product solves a real problem with a proof pack.</p>
+        <p><strong>Selection rule:</strong> Favor concepts where agentic work is part of user value, not merely build history. Favor artifacts judges can inspect: reports, dashboards, code reviews, generated plans, QA results, maps, evidence boards, and narrated traces.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sources And Limits</h2>
+      <div class="grid two">
+        <div class="card">
+          <h3>Official OpenAI Sources</h3>
+          <ul class="source-list">
+            <li><a href="https://developers.openai.com/codex/cloud">Codex cloud</a></li>
+            <li><a href="https://developers.openai.com/codex/cloud/internet-access">Agent internet access</a></li>
+            <li><a href="https://developers.openai.com/api/docs/guides/code-generation">Code generation</a></li>
+            <li><a href="https://developers.openai.com/codex/concepts/subagents">Subagent concepts</a></li>
+            <li><a href="https://developers.openai.com/codex/subagents">Codex subagents</a></li>
+            <li><a href="https://developers.openai.com/codex/app/features">Codex app features</a></li>
+            <li><a href="https://developers.openai.com/codex/hooks">Codex hooks</a></li>
+            <li><a href="https://developers.openai.com/codex/mcp">Codex MCP</a></li>
+            <li><a href="https://developers.openai.com/codex/noninteractive">Non-interactive mode</a></li>
+            <li><a href="https://developers.openai.com/codex/github-action">Codex GitHub Action</a></li>
+            <li><a href="https://developers.openai.com/api/docs/guides/agents">Agents SDK</a></li>
+            <li><a href="https://developers.openai.com/codex/use-cases">Codex use cases</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Limitations</h3>
+          <ul>
+            <li>OpenAI developer-docs MCP resources were not configured in this session, so official OpenAI web docs were used.</li>
+            <li>Hackathon rules do not list per-criterion weights or all code/dataset restrictions.</li>
+            <li>This is strategy guidance, not proof that a future project uses every capability.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

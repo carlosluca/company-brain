@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AITX Opportunity Map</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --surface-2: #101010;
+      --border: #1e1e1e;
+      --text: #ffffff;
+      --secondary: #a1a1aa;
+      --muted: #71717a;
+      --accent: #06efac;
+      --accent-soft: rgba(6, 239, 172, 0.12);
+      --warning: #f4c152;
+      --danger: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .page {
+      width: min(1180px, calc(100vw - 40px));
+      margin: 0 auto;
+      padding: 48px 0 72px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1;
+      letter-spacing: 0;
+      max-width: 920px;
+    }
+
+    .subtitle {
+      max-width: 780px;
+      color: var(--secondary);
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 28px 0;
+    }
+
+    .summary-card,
+    section,
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .summary-card {
+      padding: 18px;
+      min-height: 150px;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .summary-card p {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 14px;
+    }
+
+    main {
+      display: grid;
+      gap: 18px;
+    }
+
+    section {
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 26px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 24px 0 8px;
+      font-size: 18px;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 14px;
+      color: var(--secondary);
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    .callout {
+      border-color: rgba(6, 239, 172, 0.35);
+      background: var(--accent-soft);
+      padding: 18px;
+      margin: 18px 0 0;
+    }
+
+    .callout p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    .lane-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .lane {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .lane h3 {
+      margin-top: 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(6, 239, 172, 0.4);
+      background: rgba(6, 239, 172, 0.08);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    ul,
+    ol {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: var(--secondary);
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      background: var(--surface-2);
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--border);
+      padding: 13px 14px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      color: var(--text);
+      font-weight: 700;
+      background: #171717;
+    }
+
+    td {
+      color: var(--secondary);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .mini-panel {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: var(--surface-2);
+    }
+
+    .mini-panel h3 {
+      margin-top: 0;
+    }
+
+    .danger h3 {
+      color: var(--danger);
+    }
+
+    .warning h3 {
+      color: var(--warning);
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .page {
+        width: min(100vw - 28px, 1180px);
+        padding-top: 28px;
+      }
+
+      .summary-grid,
+      .lane-grid,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 18px;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="eyebrow">Discovery / Opportunity Map</div>
+      <h1>Where the AITX Codex hackathon is most likely to reward us</h1>
+      <p class="subtitle">A decision map from the ingested rules. It recommends a default flagship lane and two hedges, but does not select the final project.</p>
+    </header>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="label">Default flagship</div>
+        <h2>Agents Track</h2>
+        <p>Best fit for Codex, autonomous workflows, and the solo-founder-plus-agent-army proof.</p>
+      </div>
+      <div class="summary-card">
+        <div class="label">Hedge one</div>
+        <h2>AutoHDR</h2>
+        <p>Highest explicit bounty pool and strongest visual demo potential if generation quality is reliable.</p>
+      </div>
+      <div class="summary-card">
+        <div class="label">Hedge two</div>
+        <h2>Brainforge / Vicinity</h2>
+        <p>Best impact lane for turning Texas public data into a decision workflow with clear provenance.</p>
+      </div>
+    </div>
+
+    <main>
+      <section>
+        <h2>Executive Read</h2>
+        <p>The strongest default lane is <strong>Agents</strong>. It matches the hackathon premise, makes Codex usage visible, and gives Carlos a credible story for shipping through orchestrated autonomous work.</p>
+        <p>AutoHDR and Brainforge / Vicinity should remain live as hedge lanes. AutoHDR has the largest explicit sponsor bounty. Brainforge / Vicinity has the clearest real-world utility path if the product turns public data into action, not just a dashboard.</p>
+        <div class="callout">
+          <p><strong>Recommendation:</strong> run concept generation at roughly 50% Agents, 25% AutoHDR, and 25% Brainforge / Vicinity. Converge later using demo clarity, working complexity, sponsor fit, and real user impact.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Track Analysis</h2>
+        <div class="lane-grid">
+          <div class="lane">
+            <h3>Agents <span class="badge">Flagship</span></h3>
+            <p>Build a multi-step autonomous workflow with visible planning, tool use, verification, and handoff.</p>
+            <ul>
+              <li>Best Codex and agent-army fit.</li>
+              <li>High technical ceiling.</li>
+              <li>Must avoid looking like a chat wrapper.</li>
+            </ul>
+          </div>
+          <div class="lane">
+            <h3>AutoHDR <span class="badge">Bounty</span></h3>
+            <p>Build a practical photo-to-video pipeline with strong before/after assets and a polished gallery.</p>
+            <ul>
+              <li>Largest explicit cash bounty.</li>
+              <li>Strong Loom and Hack Fair visual punch.</li>
+              <li>Quality and latency are the main risks.</li>
+            </ul>
+          </div>
+          <div class="lane">
+            <h3>Texas Open Data <span class="badge">Impact</span></h3>
+            <p>Use Brainforge / Vicinity data to help a specific user make a better Texas-specific decision.</p>
+            <ul>
+              <li>Strong usefulness narrative.</li>
+              <li>Public data provenance can be a judging asset.</li>
+              <li>Must become a workflow, not a static dashboard.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Judging Implications</h2>
+        <p>The rules list four criteria totaling 100 points but do not give weights. Treat each as important until proven otherwise.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Criterion</th>
+                <th>Build</th>
+                <th>Show</th>
+                <th>Document</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Technical Execution &amp; Completeness</strong></td>
+                <td>Complete core loop, working integrations, error states, sample data.</td>
+                <td>Live end-to-end run with no hand-waving.</td>
+                <td>Quick start, architecture diagram, env sample, limitations.</td>
+              </tr>
+              <tr>
+                <td><strong>Partner Ecosystem &amp; Utility</strong></td>
+                <td>One or two sponsor tools that the workflow genuinely needs.</td>
+                <td>Explain the sponsor tool at the moment it creates value.</td>
+                <td>Setup notes and why the integration matters.</td>
+              </tr>
+              <tr>
+                <td><strong>Value &amp; Impact</strong></td>
+                <td>Narrow user, painful problem, concrete output.</td>
+                <td>Start from user problem, then show the artifact they get.</td>
+                <td>Problem, user, impact, data provenance, next steps.</td>
+              </tr>
+              <tr>
+                <td><strong>Innovation &amp; Execution</strong></td>
+                <td>Agentic planning, multimodal generation, public-data reasoning, or automated QA.</td>
+                <td>Show the moment the system does more than a normal app.</td>
+                <td>Technical decisions, roles, orchestration, constraints solved.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Lane Detail</h2>
+        <div class="split">
+          <div class="mini-panel">
+            <h3>Agents: Build / Show</h3>
+            <ul>
+              <li>Real autonomous workflow, not a chatbot.</li>
+              <li>Specialized agents with distinct responsibilities.</li>
+              <li>Visible artifacts, logs, verification, and approval gates.</li>
+              <li>Live core loop that finishes inside the Loom window.</li>
+            </ul>
+          </div>
+          <div class="mini-panel danger">
+            <h3>Agents: Kill Criteria</h3>
+            <ul>
+              <li>No end-to-end task completion.</li>
+              <li>Outputs are not verifiable.</li>
+              <li>The interesting work is invisible or too hard to explain.</li>
+            </ul>
+          </div>
+          <div class="mini-panel">
+            <h3>AutoHDR: Build / Show</h3>
+            <ul>
+              <li>Upload photo, generate video, compare variants, export result.</li>
+              <li>Prepared gallery of strong examples.</li>
+              <li>Fallback path for generation latency.</li>
+            </ul>
+          </div>
+          <div class="mini-panel danger">
+            <h3>AutoHDR: Kill Criteria</h3>
+            <ul>
+              <li>Video is ornamental rather than useful.</li>
+              <li>Output quality is inconsistent.</li>
+              <li>The demo depends on a slow live generation call.</li>
+            </ul>
+          </div>
+          <div class="mini-panel">
+            <h3>Texas Open Data: Build / Show</h3>
+            <ul>
+              <li>Specific user and decision workflow.</li>
+              <li>Source traceability and data provenance.</li>
+              <li>Concrete output: memo, shortlist, checklist, packet, or briefing.</li>
+            </ul>
+          </div>
+          <div class="mini-panel danger">
+            <h3>Texas Open Data: Kill Criteria</h3>
+            <ul>
+              <li>Data cleanup dominates build time.</li>
+              <li>The result is only a dashboard.</li>
+              <li>Impact claim is broader than the demo proves.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Sponsor And Bounty Use</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Resource</th>
+                <th>Strategic Use</th>
+                <th>Use If</th>
+                <th>Avoid If</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>OpenAI credits</strong></td>
+                <td>Core reasoning, generation, agents, multimodal workflows.</td>
+                <td>Model capability is central and visible.</td>
+                <td>It becomes generic hidden plumbing.</td>
+              </tr>
+              <tr>
+                <td><strong>Miro</strong></td>
+                <td>Planning boards, stakeholder maps, workflow artifacts.</td>
+                <td>The product naturally creates shared visual work.</td>
+                <td>It is only a decorative export.</td>
+              </tr>
+              <tr>
+                <td><strong>AutoHDR</strong></td>
+                <td>Photo-to-video transformation and bounty path.</td>
+                <td>Video is the core value.</td>
+                <td>It is bolted onto an unrelated app.</td>
+              </tr>
+              <tr>
+                <td><strong>DeepInvent</strong></td>
+                <td>Patent/IP search, prior art, invention workflows.</td>
+                <td>The concept needs defensibility or invention analysis.</td>
+                <td>It distracts from the user problem.</td>
+              </tr>
+              <tr>
+                <td><strong>Featherless</strong></td>
+                <td>Open-source model inference or high-volume model calls.</td>
+                <td>We need fallback models or many cheap calls.</td>
+                <td>Integration risk exceeds judging payoff.</td>
+              </tr>
+              <tr>
+                <td><strong>Apify</strong></td>
+                <td>Web data extraction and enrichment.</td>
+                <td>The app needs crawlable current web data.</td>
+                <td>Static data or official datasets are sufficient.</td>
+              </tr>
+              <tr>
+                <td><strong>Brainforge / Vicinity</strong></td>
+                <td>Texas public data utility.</td>
+                <td>The workflow depends on local public data.</td>
+                <td>The concept is not Texas-data specific.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Concept Scoring Lens</h2>
+        <div class="split">
+          <div class="mini-panel">
+            <h3>Promote Concepts With</h3>
+            <ul>
+              <li>Clear official track fit.</li>
+              <li>Core value visible in 60-120 seconds.</li>
+              <li>One or two sponsor integrations that matter.</li>
+              <li>A concrete artifact, decision, action, or visual result.</li>
+              <li>Cached data or deterministic fallbacks.</li>
+            </ul>
+          </div>
+          <div class="mini-panel warning">
+            <h3>Demote Concepts With</h3>
+            <ul>
+              <li>Generic prose as the main output.</li>
+              <li>High live-demo risk and no fallback.</li>
+              <li>No obvious user or painful problem.</li>
+              <li>Data cleanup bigger than product build.</li>
+              <li>Judges must believe claims the demo cannot prove.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Next Decisions</h2>
+        <ol>
+          <li>Use the default concept swarm split: <span class="accent-text">50% Agents, 25% AutoHDR, 25% Brainforge / Vicinity</span>.</li>
+          <li>Allow these user domains into discovery: real estate, civic services, founders, legal/IP, local business, public safety, education, healthcare access.</li>
+          <li>Make the end-user product primary and use the agent-army story as proof of execution.</li>
+          <li>Require sponsor tools only when they strengthen the core loop.</li>
+          <li>Keep live-demo risk low with cached examples and fallbacks.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      Source basis: AGENTS.md, CONTEXT_LOADING.md, HACKATHON_RULES.md, rules truth brief, source extract, and Notion rules summary. No final project selected.
+    </footer>
+  </div>
+</body>
+</html>

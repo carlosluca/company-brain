@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Brain Human Scenarios</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: local("Inter");
+      font-weight: 400 900;
+    }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #1e1e1e;
+      --text: #ffffff;
+      --muted: #a1a1aa;
+      --accent: #06efac;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      letter-spacing: 0;
+    }
+
+    main {
+      width: min(1200px, calc(100vw - 40px));
+      margin: 0 auto;
+      padding: 44px 0 88px;
+    }
+
+    h1, h2, h3, p { margin: 0; letter-spacing: 0; }
+
+    h1 {
+      max-width: 1040px;
+      font-size: clamp(50px, 7vw, 94px);
+      line-height: .93;
+      font-weight: 900;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: clamp(32px, 4vw, 54px);
+      line-height: 1;
+      font-weight: 850;
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      line-height: 1.15;
+      font-weight: 850;
+    }
+
+    p, li {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow:before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .lead {
+      max-width: 970px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: clamp(22px, 2.4vw, 31px);
+      line-height: 1.28;
+      font-weight: 600;
+    }
+
+    .section { margin-top: 64px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-12 { grid-column: span 12; }
+
+    .card, .scenario, .callout, .quote {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .card { padding: 24px; }
+
+    .callout {
+      border-color: var(--accent);
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+      align-content: center;
+      min-height: 300px;
+    }
+
+    .callout strong {
+      display: block;
+      color: var(--text);
+      font-size: clamp(34px, 4.5vw, 62px);
+      line-height: 1.02;
+      font-weight: 900;
+    }
+
+    .tag {
+      display: inline-flex;
+      width: fit-content;
+      min-height: 30px;
+      align-items: center;
+      padding: 0 12px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .scenario {
+      padding: 22px;
+      display: grid;
+      gap: 16px;
+      min-height: 380px;
+      align-content: start;
+    }
+
+    .scenario header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .persona {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .scenario dl {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .scenario dt {
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .scenario dd {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.42;
+    }
+
+    .quote {
+      border-color: var(--accent);
+      padding: 20px;
+    }
+
+    .quote p {
+      color: var(--text);
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 8px;
+    }
+
+    @media (max-width: 860px) {
+      main { width: min(100vw - 28px, 1200px); }
+      .grid { grid-template-columns: 1fr; }
+      .span-4, .span-5, .span-6, .span-7, .span-12 { grid-column: span 1; }
+      .scenario header { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Company Brain Scenarios</div>
+      <h1>Companies do not just lose documents. They lose judgment.</h1>
+      <p class="lead">Every day people make decisions, correct assumptions, handle exceptions, fix incidents, learn from customers, and discover what not to do. But that learning gets scattered. When the next person or AI agent acts, the company behaves as if the learning never happened.</p>
+    </header>
+
+    <section class="section grid">
+      <div class="span-5 callout">
+        <span class="tag">Human problem</span>
+        <strong>Your organization. Remembered. Connected. Evolving.</strong>
+        <p>Company Brain gives the organization memory that compounds: it remembers the trace behind decisions and turns it into better next actions.</p>
+      </div>
+      <div class="span-7 card">
+        <h2>What this needs to feel like</h2>
+        <ul>
+          <li>A new hire inherits the company's judgment without asking ten people.</li>
+          <li>A PM writes a spec that already knows the side conversations.</li>
+          <li>A support lead handles exceptions consistently without waiting for executives.</li>
+          <li>An AI agent receives a brief that knows what not to repeat.</li>
+          <li>The company learns from every challenge and adapts the next action.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section grid">
+      <article class="span-6 scenario">
+        <header><span class="persona">Maya, Product Manager</span><span class="tag">Product</span></header>
+        <h3>Writes a spec from stale context</h3>
+        <dl>
+          <dt>Pain</dt><dd>The latest Linear issue and Notion page miss a Slack escalation where support added an enterprise constraint and engineering rejected the old path.</dd>
+          <dt>Today</dt><dd>Maya pings three people, waits for context, and rewrites after review.</dd>
+          <dt>With MidBrain</dt><dd>The Company Brain reconstructs the decision trace and generates a corrected spec with forbidden actions and acceptance criteria.</dd>
+          <dt>Measured by</dt><dd>Spec rewrite time, review rejection rate, missing-context comments.</dd>
+        </dl>
+        <div class="quote"><p>Maya stops being the person who has to remember every side conversation.</p></div>
+      </article>
+
+      <article class="span-6 scenario">
+        <header><span class="persona">Leo, New Engineer</span><span class="tag">Engineering</span></header>
+        <h3>Avoids reopening a dead path</h3>
+        <dl>
+          <dt>Pain</dt><dd>Leo finds an old setup doc and starts implementing a path that was already killed.</dd>
+          <dt>Today</dt><dd>A senior engineer catches it in review and explains the history again.</dd>
+          <dt>With MidBrain</dt><dd>Preflight says the path was based on a corrected assumption, shows the working state, and produces the right implementation brief.</dd>
+          <dt>Measured by</dt><dd>Onboarding time, senior interruptions, repeated mistakes.</dd>
+        </dl>
+        <div class="quote"><p>Leo gets the judgment of the team without needing the team in the room.</p></div>
+      </article>
+
+      <article class="span-6 scenario">
+        <header><span class="persona">Priya, Support Lead</span><span class="tag">Support</span></header>
+        <h3>Handles a refund exception</h3>
+        <dl>
+          <dt>Pain</dt><dd>A high-value customer asks for an exception. The policy doc is generic, but prior exceptions depended on contract tier and churn risk.</dd>
+          <dt>Today</dt><dd>Priya searches Slack, asks sales, and waits for finance approval.</dd>
+          <dt>With MidBrain</dt><dd>The Company Brain reconstructs prior exception traces and suggests the safe policy path plus escalation owner.</dd>
+          <dt>Measured by</dt><dd>Resolution time, exception consistency, executive escalations.</dd>
+        </dl>
+        <div class="quote"><p>Priya can act with institutional judgment, not just policy text.</p></div>
+      </article>
+
+      <article class="span-6 scenario">
+        <header><span class="persona">Daniel, Account Executive</span><span class="tag">Sales</span></header>
+        <h3>Reuses the right win/loss learning</h3>
+        <dl>
+          <dt>Pain</dt><dd>The CRM has notes, but the real reason a similar account churned sits across call comments, support tickets, and roadmap debate.</dd>
+          <dt>Today</dt><dd>Daniel asks CS and product for tribal context before every important call.</dd>
+          <dt>With MidBrain</dt><dd>MidBrain links objection, failed answer, roadmap promise, support pain, and churn reason into a call brief.</dd>
+          <dt>Measured by</dt><dd>Prep time, renewal quality, repeated objection mistakes.</dd>
+        </dl>
+        <div class="quote"><p>Daniel inherits what the company learned from similar moments.</p></div>
+      </article>
+
+      <article class="span-6 scenario">
+        <header><span class="persona">Nora, Engineering Manager</span><span class="tag">Incidents</span></header>
+        <h3>Learns from the last outage</h3>
+        <dl>
+          <dt>Pain</dt><dd>A production incident resembles a prior outage, but the postmortem is stale and the real fix happened in a PR thread.</dd>
+          <dt>Today</dt><dd>Engineers search Slack, grep repos, and ask the same senior person what happened last time.</dd>
+          <dt>With MidBrain</dt><dd>Company Brain reconstructs symptom, false lead, root cause, PR fix, verification, and missing follow-up.</dd>
+          <dt>Measured by</dt><dd>Time to resolution, repeated incidents, postmortem follow-through.</dd>
+        </dl>
+        <div class="quote"><p>The company remembers pain well enough not to repeat it.</p></div>
+      </article>
+
+      <article class="span-6 scenario">
+        <header><span class="persona">Ana, Founder</span><span class="tag">Leadership</span></header>
+        <h3>Sees the whole company before deciding</h3>
+        <dl>
+          <dt>Pain</dt><dd>Ana must choose enterprise onboarding or self-serve growth. Inputs are scattered across sales calls, churn notes, roadmap promises, and engineering constraints.</dd>
+          <dt>Today</dt><dd>She asks leaders for summaries and gets biased snapshots.</dd>
+          <dt>With MidBrain</dt><dd>MidBrain builds a decision map with customer pull, constraints, past failed bets, open loops, and what each option would invalidate.</dd>
+          <dt>Measured by</dt><dd>Decision cycle time, reversals, clarity of tradeoff communication.</dd>
+        </dl>
+        <div class="quote"><p>Ana sees the company as a living system, not a pile of updates.</p></div>
+      </article>
+
+      <article class="span-6 scenario">
+        <header><span class="persona">Sam, New Hire</span><span class="tag">Onboarding</span></header>
+        <h3>Gets the story behind the process</h3>
+        <dl>
+          <dt>Pain</dt><dd>Sam reads onboarding docs but does not understand why the team handles escalations in a specific way.</dd>
+          <dt>Today</dt><dd>He shadows calls and asks repeated questions to senior teammates.</dd>
+          <dt>With MidBrain</dt><dd>Company Brain gives an onboarding path built from policy, exceptions, customer examples, mistakes, and current best practice.</dd>
+          <dt>Measured by</dt><dd>Ramp time, repeated questions, first-week confidence.</dd>
+        </dl>
+        <div class="quote"><p>Sam learns the company's judgment, not just its docs.</p></div>
+      </article>
+
+      <article class="span-6 scenario">
+        <header><span class="persona">Carlos, AI Operator</span><span class="tag">Agents</span></header>
+        <h3>Delegates without becoming the memory bus</h3>
+        <dl>
+          <dt>Pain</dt><dd>Carlos wants to ask an agent to implement a feature, but the task touches old decisions, customer constraints, and known failure modes.</dd>
+          <dt>Today</dt><dd>He writes a huge prompt or hopes the agent finds the right files.</dd>
+          <dt>With MidBrain</dt><dd>MidBrain preloads the context trace, warns about stale paths, and writes an agent-ready brief with verification.</dd>
+          <dt>Measured by</dt><dd>Failed agent runs, prompt prep time, context babysitting.</dd>
+        </dl>
+        <div class="quote"><p>Carlos can delegate without becoming the memory bus.</p></div>
+      </article>
+    </section>
+
+    <section class="section grid">
+      <div class="span-6 card">
+        <h2>Best hackathon scenarios</h2>
+        <ul>
+          <li>PM writes a stale spec.</li>
+          <li>New engineer reopens a dead path.</li>
+          <li>Support lead handles a refund exception.</li>
+          <li>AI operator delegates a task that knows the company.</li>
+        </ul>
+      </div>
+      <div class="span-6 callout">
+        <span class="tag">Problem statement</span>
+        <strong>The company learns, but the next action does not.</strong>
+        <p>MidBrain closes that gap by turning lived company experience into operating memory that compounds.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+
