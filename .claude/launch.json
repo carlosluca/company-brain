@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "company-brain",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["projects/project-one/server.js"],
+      "port": 4242
+    }
+  ]
+}

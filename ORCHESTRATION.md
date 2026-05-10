@@ -4,6 +4,13 @@
 
 Carlos steers Luca. Luca routes work into project orchestrators and specialist workers.
 
+## Resource Routing While API Limits Are Hit
+
+- Use internal/local resources for orchestration, planning, specs, docs, critique, and handoff preparation.
+- Preserve external API usage for necessary implementation, verification, and code-critical work.
+- Keep prompts narrow and artifact-driven.
+- Do not spend constrained API capacity on broad research or repeated synthesis.
+
 ```text
 Carlos
   -> Luca, meta-orchestrator

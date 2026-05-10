@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Brain</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <span class="brand">Company Brain</span>
+      <span class="status-pill" id="memory-pill">
+        <span class="dot"></span>
+        <span id="memory-pill-text">Connecting…</span>
+      </span>
+    </header>
+
+    <!-- Sources panel -->
+    <section class="sources-section" id="sources-section">
+      <div class="sources-header">
+        <h2 class="sources-title">Connected sources</h2>
+        <button class="ingest-btn" id="ingest-btn" type="button">Ingest now</button>
+      </div>
+      <div class="sources-grid" id="sources-grid"></div>
+      <p class="ingest-status" id="ingest-status"></p>
+    </section>
+
+    <!-- Command bar -->
+    <section class="command-surface" aria-label="Preflight command">
+      <h1 class="prompt-label">What are you about to assign?</h1>
+      <div class="command-bar" id="command-bar">
+        <textarea id="task-input" rows="1" placeholder="Describe the task for your AI agent…" spellcheck="false"></textarea>
+        <button id="preflight-button" type="button">Preflight</button>
+      </div>
+      <div class="chips" id="task-chips" aria-label="Example tasks"></div>
+    </section>
+
+    <!-- Result -->
+    <section class="result-surface" id="result-surface" aria-live="polite" hidden>
+      <div class="verdict" id="verdict">
+        <span class="verdict-badge" id="verdict-badge"></span>
+        <p class="verdict-reason" id="verdict-reason"></p>
+      </div>
+
+      <div class="retrieval-bar" id="retrieval-bar" hidden>
+        <span class="retrieval-dot"></span>
+        <span id="retrieval-text"></span>
+        <span class="retrieval-sources" id="retrieval-sources"></span>
+      </div>
+
+      <details class="brief-section" id="brief-section">
+        <summary>Worker brief</summary>
+        <pre class="brief-body" id="brief-body"></pre>
+      </details>
+
+      <div class="lesson-bar" id="lesson-bar" hidden>
+        <span class="lesson-label">Stored to memory</span>
+        <p class="lesson-text" id="lesson-text"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Brain Preflight Concept One-Pager</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #1e1e1e;
+      --text: #ffffff;
+      --muted: #a1a1aa;
+      --accent: #06efac;
+      --accent-soft: rgba(6, 239, 172, 0.12);
+      --warn: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 22px 72px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      margin: 0 0 16px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin: 0 0 12px;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    .lede {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 780px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    section {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid rgba(6, 239, 172, 0.32);
+      border-radius: 8px;
+      padding: 18px;
+      margin: 22px 0;
+    }
+
+    .quote {
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 650;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 10px;
+      margin-bottom: 12px;
+      background: var(--surface);
+    }
+
+    code {
+      background: #1b1b1b;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text);
+      padding: 1px 5px;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    .decision {
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+    }
+
+    .warning {
+      border-left: 3px solid var(--warn);
+      padding-left: 14px;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        padding: 34px 18px 56px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Project One Product Lock</div>
+      <h1>Company Brain Preflight</h1>
+      <p class="lede">A focused hackathon MVP for Company Brain / Company OS powered by MidBrain. The product moment is simple: before a human assigns an AI agent a task, the company checks its memory and prevents wrong work.</p>
+    </header>
+
+    <section>
+      <span class="label">Decision</span>
+      <div class="decision">
+        <p><strong>Build Company Brain Preflight as Project One.</strong></p>
+        <p>The wedge is locked because it turns the broad Company Brain vision into one visible behavior: catch a stale or unsafe agent task, explain the trace, generate the corrected worker brief, and save the lesson for next time.</p>
+      </div>
+      <div class="callout">
+        <p class="quote">Before a human assigns an AI agent a task, Company Brain checks the company's context trace, catches stale or unsafe assumptions, and generates a corrected worker brief plus a reusable lesson.</p>
+      </div>
+    </section>
+
+    <section>
+      <span class="label">Why This Is The Wedge</span>
+      <div class="grid">
+        <div class="panel">
+          <h2>It Proves MidBrain</h2>
+          <p class="muted">The key artifact is not a document answer. It is process memory: what changed, what was rejected, what is current, and what future agents must avoid.</p>
+        </div>
+        <div class="panel">
+          <h2>It Proves Agents</h2>
+          <p class="muted">The output is operational. Company Brain writes the agent-ready brief and can compile a reusable lesson or skill.</p>
+        </div>
+        <div class="panel">
+          <h2>It Avoids Dashboards</h2>
+          <p class="muted">Memory appears inside delegation, at the moment of risk. The trace is revealed only when it changes the next action.</p>
+        </div>
+        <div class="panel">
+          <h2>It Demos Fast</h2>
+          <p class="muted">A plausible wrong task becomes a safe task in under five minutes, with evidence that judges can follow.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <span class="label">Primary Scenario</span>
+      <p>Maya, a PM/operator, is about to assign an AI engineering agent this task:</p>
+      <div class="callout">
+        <p class="quote">Implement direct database sync for all enterprise workspaces.</p>
+      </div>
+      <p>It sounds reasonable, but the company trace says direct DB sync was eliminated. Enterprise imports require audit-scoped ingestion, global credentials were rejected, and a GitHub PR verified the accepted path using <code>workspace_scope</code>.</p>
+      <p class="muted">Maya should not have to remember every Slack thread, meeting note, customer escalation, PR, and stale Linear ticket. The company should remember for her.</p>
+    </section>
+
+    <section>
+      <span class="label">Core Flow</span>
+      <ol>
+        <li>Maya enters the proposed agent task into a quiet workbench.</li>
+        <li>Company Brain runs preflight against the context trace.</li>
+        <li>It stops the task as stale and unsafe.</li>
+        <li>It cites trace evidence from support, meeting notes, Linear, GitHub, and customer pressure.</li>
+        <li>It generates a corrected worker brief for scoped connector ingestion.</li>
+        <li>It compiles the reusable lesson so future agents inherit the constraint.</li>
+      </ol>
+    </section>
+
+    <section>
+      <span class="label">HCI Rule</span>
+      <p><strong>Company Brain must feel ambient, not dashboard-first.</strong></p>
+      <ul>
+        <li>Start with one focused input: "What are you about to do?"</li>
+        <li>Show subtle company state, not analytics panels.</li>
+        <li>Reveal the trace only when it changes the task.</li>
+        <li>Bind every intervention to evidence.</li>
+        <li>Make the worker brief the center of gravity.</li>
+        <li>Reserve dashboards for debugging and review.</li>
+      </ul>
+    </section>
+
+    <section>
+      <span class="label">MVP Scope</span>
+      <div class="grid">
+        <div class="panel">
+          <h2>Include</h2>
+          <ul>
+            <li>Synthetic Acme AI source deck</li>
+            <li>Normalized trace facts and edges</li>
+            <li>Three proposed task cases</li>
+            <li>Preflight status: blocked, needs clarification, ready</li>
+            <li>Evidence-bound explanation</li>
+            <li>Corrected worker brief</li>
+            <li>Reusable lesson or skill output</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>Exclude</h2>
+          <ul>
+            <li>Generic company search</li>
+            <li>Chat with docs</li>
+            <li>Dashboard-led product</li>
+            <li>Live OAuth before core loop</li>
+            <li>Every possible company workflow</li>
+            <li>Implementation before specs and atomic tasks</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <span class="label">Success Criteria</span>
+      <ul>
+        <li>Catches all three seeded task states.</li>
+        <li>Recovers at least five trace facts.</li>
+        <li>Cites evidence for every warning.</li>
+        <li>Generates one usable worker brief.</li>
+        <li>Creates or updates one reusable lesson or skill.</li>
+        <li>Completes the core journey in under five minutes.</li>
+        <li>Feels like memory in the workflow, not a dashboard.</li>
+      </ul>
+    </section>
+
+    <section>
+      <span class="label">Risks</span>
+      <div class="warning">
+        <p><strong>Risk 1:</strong> The product collapses into a knowledge dashboard. Keep preflight and worker brief as the center of gravity.</p>
+        <p><strong>Risk 2:</strong> The pitch sounds like enterprise AI search. Lead with stale-assumption prevention and trace-aware delegation.</p>
+        <p><strong>Risk 3:</strong> Integrations consume the build. Use synthetic fixtures first; connectors are the post-demo ladder.</p>
+      </div>
+    </section>
+
+    <section>
+      <span class="label">Next Move</span>
+      <p>Create the Project One brief, then write three specs: demo fixture and trace, preflight and brief generation, and workbench UI. No coding until specs and atomic tasks exist.</p>
+    </section>
+  </main>
+</body>
+</html>
